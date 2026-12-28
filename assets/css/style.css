@@ -212,3 +212,6 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(16,40,40,.1)
 
 /* reviews */
 .review{margin:0}.review blockquote{margin:0 0 .8em}.review figcaption{font-weight:600}.stars{color:var(--accent);font-size:1.2rem;margin:0 0 .4em}
+
+.form-status{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:#fff4c2;color:#3a3000;font-size:15px}
+.form-status[hidden]{display:none}
