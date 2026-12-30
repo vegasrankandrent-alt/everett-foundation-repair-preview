@@ -58,6 +58,7 @@
   // The editor preview serves pages under /site/ID. A published site is not affected.
   var m = location.pathname.match(/^.(site|preview).[^/]+/);
   if (m) document.querySelectorAll('.fr a[href^="/"]').forEach(function (a) {
+    if (a.getAttribute('href').indexOf(m[0]) === 0) return;
     a.setAttribute('href', m[0] + a.getAttribute('href') + location.search);
   });
 })();

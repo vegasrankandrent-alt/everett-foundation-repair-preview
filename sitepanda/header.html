@@ -1,5 +1,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
 <style>
+#dm .fr.fr li,#dm .fr.fr p{font-family:inherit;font-weight:inherit;line-height:inherit;color:inherit;letter-spacing:normal}
+#dm .fr.fr li{margin:0;padding:0}
 #dm .fr.fr.fr{--ink:#16302f; --ink-2:#25474a; --text:#2b3443; --muted:#5d6878;
   --accent:#1c7558; --accent-d:#135640; --accent-l:#93dcbd; --bg:#ffffff; --bg-alt:#eef4f1; --line:#d5e0db;
   --radius:10px; --wrap:1160px;
@@ -186,6 +188,12 @@ html.fr-x{scroll-behavior:smooth}
 #dm .fr.fr.fr .form-status{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:#fff4c2;color:#3a3000;font-size:15px}
 #dm .fr.fr.fr .referral-bar{background:#fff;color:#222;border-bottom:1px solid var(--line);text-align:center;font-weight:600;font-size:14px;line-height:1.45;padding:7px 14px}
 #dm .fr.fr.fr .hero-note{margin-top:16px;font-size:15px;font-weight:600;color:#fff}
+#dm .fr.fr.fr .main-nav li,#dm .fr.fr.fr .site-footer li{list-style:none!important;margin-left:0!important;padding-left:0!important;text-indent:0!important}
+#dm .fr.fr.fr .main-nav li::before,#dm .fr.fr.fr .site-footer li::before,#dm .fr.fr.fr .trust li::before,#dm .fr.fr.fr .pill-list li::before{content:none!important;display:none!important}
+#dm .fr.fr.fr .main-nav li{margin:0!important;line-height:1.35!important}
+#dm .fr.fr.fr .main-nav a{font-family:var(--body);line-height:1.35}
+#dm .fr.fr.fr .main-nav .sub a{padding:9px 12px}
+
 #dm .fr.fr.fr{text-align:left;width:100%;padding-bottom:0;overflow-wrap:break-word}
 #dm .fr.fr.fr .site-header{position:relative}
 #dm .fr.fr.fr ul,#dm .fr.fr.fr ol{line-height:inherit}
