@@ -29,7 +29,7 @@ html.fr-x{scroll-behavior:smooth}
 #dm .fr.fr.fr .logo-text{font:600 18px var(--head);text-transform:uppercase;letter-spacing:.02em}
 #dm .fr.fr.fr .logo-text b{color:var(--accent-l)}
 #dm .fr.fr.fr .main-nav ul{list-style:none;margin:0;padding:0}
-#dm .fr.fr.fr .main-nav>ul{display:flex;gap:4px}
+#dm .fr.fr.fr .main-nav .nav-top{display:flex;gap:4px}
 #dm .fr.fr.fr .main-nav a{color:#e2eaee;text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;display:block;border-radius:6px}
 #dm .fr.fr.fr .main-nav a:hover{color:#fff;background:var(--ink-2)}
 #dm .fr.fr.fr .has-sub{position:relative}
@@ -40,7 +40,7 @@ html.fr-x{scroll-behavior:smooth}
 #dm .fr.fr.fr .site-header .header-call{display:none}
 #dm .fr.fr.fr .main-nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--ink);padding:10px 20px 20px;max-height:80vh;overflow:auto}
 #dm .fr.fr.fr .main-nav.open{display:block}
-#dm .fr.fr.fr .main-nav>ul{flex-direction:column}
+#dm .fr.fr.fr .main-nav .nav-top{flex-direction:column}
 #dm .fr.fr.fr .sub{display:block;position:static;box-shadow:none;background:none;padding:0 0 0 14px!important}
 #dm .fr.fr.fr .sub a{font-weight:400;font-size:14px;padding:6px 12px}}
 #dm .fr.fr.fr .btn{display:inline-block;text-decoration:none;font:700 16px var(--body);padding:12px 22px;border-radius:8px;border:2px solid transparent;transition:.15s;cursor:pointer;text-align:center}
@@ -68,7 +68,7 @@ html.fr-x{scroll-behavior:smooth}
 #dm .fr.fr.fr .trust li:last-child{border:0}
 #dm .fr.fr.fr .trust b{font-family:var(--head);color:var(--ink);font-size:1.15rem}
 #dm .fr.fr.fr .trust span{color:var(--muted);font-size:14px}
-#dm .fr.fr.fr .page-hero+.wrap .trust,#dm .fr.fr.fr .wrap>.trust{margin-top:-28px}
+#dm .fr.fr.fr .page-hero+.wrap .trust,#dm .fr.fr.fr .wrap .trust{margin-top:-28px}
 @media(max-width:700px){#dm .fr.fr.fr .trust{grid-template-columns:1fr 1fr}
 #dm .fr.fr.fr .trust li:nth-child(2){border-right:0}
 #dm .fr.fr.fr .trust li{border-bottom:1px solid var(--line)}}
@@ -190,19 +190,18 @@ html.fr-x{scroll-behavior:smooth}
 #dm .fr.fr.fr .site-header{position:relative}
 #dm .fr.fr.fr ul,#dm .fr.fr.fr ol{line-height:inherit}
 #dm .fr.fr.fr h1 *,#dm .fr.fr.fr h2 *,#dm .fr.fr.fr h3 *,#dm .fr.fr.fr p *,#dm .fr.fr.fr li *{font-family:inherit}
+#dm .dmRespRow.dmRespRow.dmRespRow.dmRespRow:has(.fr),#dm .dmRespRow.dmRespRow.dmRespRow:has(.fr) .dmRespColsWrapper,#dm .dmRespRow.dmRespRow.dmRespRow:has(.fr) .dmRespCol,#dm .dmCustomHtml.dmCustomHtml.dmCustomHtml:has(.fr),#dm .p_hfcontainer.p_hfcontainer.p_hfcontainer.p_hfcontainer:has(.fr){padding:0!important;margin:0!important;max-width:none!important;width:100%!important;min-height:0!important;background:none}
 #dm .fr.fr.fr .center{text-align:center}
-#dm .fr.fr.fr .staging-bar,#dm .fr.fr.fr .referral-bar,#dm .fr.fr.fr .form-note{text-align:center}
+#dm .fr.fr.fr .form-note{text-align:center}
+#dm .fr.fr.fr .footer-note{text-align:center;padding-top:22px}
+#dm .fr.fr.fr .footer-note p{margin:0;font-size:1rem;color:#fff}
 </style>
-<div class="fr"><div class="staging-bar">DRAFT FOR REVIEW ONLY. Not a live business, not taking jobs, no contractor signed up yet.</div>
-
-
-<div class="referral-bar" role="note">This is a marketing and referral website, not a contractor. Work is done by independent registered contractors you hire directly.</div>
-<header class="site-header">
+<div class="fr"><header class="site-header">
   <div class="wrap header-inner">
     <a class="logo" href="/" aria-label="Everett Foundation Repair home"><span class="logo-mark">EF</span><span class="logo-text">Everett <b>Foundation Repair</b></span></a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav id="main-nav" class="main-nav" aria-label="Main">
-      <ul>
+      <ul class="nav-top">
         <li><a href="/">Home</a></li>
         <li class="has-sub"><a href="/foundation-repair-services">Services</a><ul class="sub"><li><a href="/foundation-crack-repair">Foundation Crack Repair</a></li><li><a href="/basement-wall-repair">Basement Wall Repair</a></li><li><a href="/crawl-space-repair">Crawl Space Repair</a></li><li><a href="/house-leveling">House Leveling</a></li><li><a href="/foundation-piers">Foundation Piers</a></li><li><a href="/foundation-drainage">Foundation Drainage</a></li><li><a href="/earthquake-retrofitting">Earthquake Retrofitting</a></li><li><a href="/foundation-inspection">Foundation Inspection</a></li></ul></li>
         <li class="has-sub"><a href="/areas-covered">Areas Covered</a><ul class="sub"><li><a href="/foundation-repair-marysville-wa">Marysville</a></li><li><a href="/foundation-repair-mukilteo-wa">Mukilteo</a></li><li><a href="/foundation-repair-lake-stevens-wa">Lake Stevens</a></li><li><a href="/foundation-repair-snohomish-wa">Snohomish</a></li></ul></li>

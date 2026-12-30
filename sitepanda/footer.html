@@ -32,25 +32,34 @@
       <iframe src="https://www.google.com/maps?q=Everett%2C+WA&amp;output=embed" title="Map of Everett Foundation Repair at ADDRESS TBD, Everett, WA 98201" width="600" height="300" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
     </div>
   </div>
-  <div class="wrap footer-bottom"><p>&copy; 2026 Everett Foundation Repair &middot; Marketing and referral website, not a contractor. All rights reserved.</p><p class="footer-legal"><a href="/privacy-policy">Privacy Policy</a> &middot; <a href="/terms-and-conditions">Terms &amp; Conditions</a> &middot; <a href="/cookie-policy">Cookie Policy</a> &middot; <a href="/disclaimer">Disclaimer</a></p></div>
+  <div class="wrap footer-note"><p>This is a marketing and referral website, not a contractor. Work is done by independent registered contractors you hire directly.</p></div>
+  <div class="wrap footer-bottom"><p>&copy; 2026 Everett Foundation Repair. All rights reserved.</p><p class="footer-legal"><a href="/privacy-policy">Privacy Policy</a> &middot; <a href="/terms-and-conditions">Terms &amp; Conditions</a> &middot; <a href="/cookie-policy">Cookie Policy</a> &middot; <a href="/disclaimer">Disclaimer</a></p></div>
 </footer>
 <a class="mobile-call" href="tel:+15555555555" aria-label="Call (555) 555-5555">&#9742; Call Now: (555) 555-5555</a>
 </div>
 <script>
+
 (function () {
-  var btn = document.querySelector('.nav-toggle');
-  var nav = document.getElementById('main-nav');
-  if (btn && nav) {
-    btn.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      btn.textContent = open ? 'Close' : 'Menu';
+  var btn = document.querySelector('.fr .nav-toggle'), nav = document.getElementById('main-nav');
+  if (btn) btn.onclick = function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? 'Close' : 'Menu';
+  };
+  // Without a form key nothing is sent; say so.
+  document.querySelectorAll('.fr form.quote-form').forEach(function (f) {
+    if (f.querySelector('[name=access_key]')) return;
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var s = f.querySelector('.form-status');
+      if (s) { s.hidden = false; s.textContent = 'This form is not connected yet, so nothing was sent. Please call.'; }
     });
-  }
+  });
+  // The editor preview serves pages under /site/ID. A published site is not affected.
+  var m = location.pathname.match(/^.(site|preview).[^/]+/);
+  if (m) document.querySelectorAll('.fr a[href^="/"]').forEach(function (a) {
+    a.setAttribute('href', m[0] + a.getAttribute('href') + location.search);
+  });
 })();
 
-// In the SitePanda editor preview, page links need the /site/<id> prefix. On a published site nothing changes.
-(function(){var m=location.pathname.match(/^\/(?:preview\/|site\/)[^\/]+/);if(!m)return;var base=location.pathname.indexOf('/site/')===0?m[0]:null;if(!base)return;
-document.querySelectorAll('.fr a[href^="/"]').forEach(function(a){a.setAttribute('href',base+a.getAttribute('href')+location.search);});})();
-document.querySelectorAll('.fr form.quote-form').forEach(function(f){if(f.querySelector('[name=access_key]'))return;f.addEventListener('submit',function(e){e.preventDefault();var s=f.querySelector('.form-status');if(s){s.hidden=false;s.textContent="This form isn't connected yet, so nothing was sent. Please call.";}});});
 </script>
