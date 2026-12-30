@@ -46,13 +46,27 @@
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     btn.textContent = open ? 'Close' : 'Menu';
   };
-  // Without a form key nothing is sent; say so.
+  // With a form key the request goes to Web3Forms and the answer shows under the form. Without one nothing is sent; say so.
   document.querySelectorAll('.fr form.quote-form').forEach(function (f) {
-    if (f.querySelector('[name=access_key]')) return;
+    var s = f.querySelector('.form-status'), key = f.querySelector('[name=access_key]'), b = f.querySelector('button[type=submit]');
+    function say(t) {
+      if (!s) { s = document.createElement('p'); s.className = 'form-status'; s.setAttribute('role', 'status'); b.insertAdjacentElement('afterend', s); }
+      s.hidden = false; s.textContent = t;
+    }
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      var s = f.querySelector('.form-status');
-      if (s) { s.hidden = false; s.textContent = 'This form is not connected yet, so nothing was sent. Please call.'; }
+      if (!key) { say('This form is not connected yet, so nothing was sent. Please call.'); return; }
+      if (b.disabled) return;
+      var label = b.textContent;
+      b.disabled = true; b.textContent = 'Sending...';
+      fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(f) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d.success) throw new Error('not sent');
+          f.reset(); say('Thank you. Your request was sent.');
+        })
+        .catch(function () { say('Sorry, your request was not sent. Please try again or call.'); })
+        .then(function () { b.disabled = false; b.textContent = label; });
     });
   });
   // The editor preview serves pages under /site/ID. A published site is not affected.
